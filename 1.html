@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>简易计算器</title>
+    <style>
+        .box{width:260px;margin:50px auto;}
+        #inp{width:244px;height:45px;font-size:22px;padding:0 8px;margin-bottom:8px;}
+        button{width:60px;height:60px;font-size:20px;margin:1px;border:none;background:#f0f0f0;}
+        button:hover{background:#d8d8d8;}
+    </style>
+</head>
+<body>
+<div class="box">
+    <input type="text" id="inp" readonly>
+    <br>
+    <button onclick="num('7')">7</button>
+    <button onclick="num('8')">8</button>
+    <button onclick="num('9')">9</button>
+    <button onclick="num('/')">/</button>
+    <br>
+    <button onclick="num('4')">4</button>
+    <button onclick="num('5')">5</button>
+    <button onclick="num('6')">6</button>
+    <button onclick="num('*')">×</button>
+    <br>
+    <button onclick="num('1')">1</button>
+    <button onclick="num('2')">2</button>
+    <button onclick="num('3')">3</button>
+    <button onclick="num('-')">-</button>
+    <br>
+    <button onclick="num('0')">0</button>
+    <button onclick="clearIn()">C</button>
+    <button onclick="calc()">=</button>
+    <button onclick="num('+')">+</button>
+</div>
+
+<script>
+//输入数字符号
+function num(n){
+    document.getElementById("inp").value += n;
+}
+//清空
+function clearIn(){
+    document.getElementById("inp").value = "";
+}
+//计算结果
+function calc(){
+    let res = eval(document.getElementById("inp").value);
+    document.getElementById("inp").value = res;
+}
+</script>
+</body>
+</html>
